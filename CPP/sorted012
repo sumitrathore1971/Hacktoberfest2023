@@ -1,0 +1,61 @@
+#include<iostream>
+#include<conio.h>
+#include <climits>
+#include<bits/stdc++.h>
+#include<vector>
+
+using namespace std;
+
+int main()
+{
+    system("cls");
+    int size;
+    cout<<"enter the size of array  : ";
+    cin>>size;
+    vector<int>aar(size);
+
+    //inputs elements
+    cout<<"Enter the elements 0,1 and 2  only : ";
+    for (int i = 0; i < size; i++)
+    {
+        cin>>aar[i];
+    }
+
+    cout<<"Given Array -->";
+    for (int i = 0; i < size; i++)
+    {
+        cout<<aar[i]<<" ";
+    }
+    cout<<endl;
+
+    int lo = 0,mid = 0,hi = size -1;
+
+    while (mid<=hi)
+    {
+       switch (aar[mid])
+       {
+        //element is 0
+       case 0:
+        swap(aar[lo],aar[mid]);
+        lo++,mid++;
+        break;
+        //element is one
+       case 1:
+        mid++;
+        break; 
+        //element is two
+       case 2:
+        swap(aar[mid],aar[hi]);
+        mid,hi--;
+        break;
+       }
+    }
+
+    cout<<"sorted aaray is :";
+
+    for (int i = 0; i < size; i++)
+    {
+        cout<<aar[i]<<" ";
+    }
+    cout<<endl;
+}
